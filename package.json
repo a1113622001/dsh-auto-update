@@ -27,6 +27,22 @@
     "cordis.patch.yml",
     "README.md"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a1113622001/dsh-auto-update.git"
+  },
+  "homepage": "https://github.com/a1113622001/dsh-auto-update",
+  "bugs": {
+    "url": "https://github.com/a1113622001/dsh-auto-update/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "self-update",
+    "update",
+    "web"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=20"
