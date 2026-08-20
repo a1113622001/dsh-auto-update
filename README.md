@@ -1,9 +1,8 @@
 # dsh-auto-update
 
-![CI](https://github.com/a1113622001/dsh-auto-update/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-green?logo=node.js)
-![npm](https://img.shields.io/npm/v/dsh-auto-update.svg)
+![GitHub](https://img.shields.io/badge/GitHub-a1113622001%2Fdsh--auto--update-181717?logo=github)
 
 DeepSeek Harness（cordis）插件：**让 harness 更新它自己**。
 
