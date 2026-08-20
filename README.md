@@ -1,5 +1,10 @@
 # dsh-auto-update
 
+![CI](https://github.com/a1113622001/dsh-auto-update/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D20-green?logo=node.js)
+![npm](https://img.shields.io/npm/v/dsh-auto-update.svg)
+
 DeepSeek Harness（cordis）插件：**让 harness 更新它自己**。
 
 它定期检查 npm 上 `@deepseek-ai/dsh` 是否有比当前安装更新的版本；发现更新后自动下载
@@ -29,6 +34,16 @@ tarball 并暂存（stage）；等 harness 进程退出时，由分离的辅助�
 ```sh
 corepack pnpm --dir "%USERPROFILE%\.dsh\profiles\web" add "C:\Users\baiyec\Desktop\Harness\plugins\dsh-auto-update"
 ```
+
+或直接从 GitHub 安装（利用随包发布的 `dsh.bundle` 清单，插件会自动注册并激活）：
+
+```sh
+dsh plugin add github:a1113622001/dsh-auto-update
+```
+
+> 手动安装时，需要把仓库根目录下的 [`cordis.patch.yml`](cordis.patch.yml) 作为 bundle patch
+> 注册到 harness，插件才会随 harness 自动启动。`dsh plugin add` 已内置该 bundle，因此
+> 无需手动维护（详见下面的 yaml 片段，它正是 `cordis.patch.yml` 的内容）。
 
 然后在 `%USERPROFILE%\.dsh\profiles\web\cordis.patch.yml` 追加：
 
