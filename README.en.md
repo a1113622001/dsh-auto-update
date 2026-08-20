@@ -1,5 +1,10 @@
 # dsh-auto-update
 
+![CI](https://github.com/a1113622001/dsh-auto-update/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D20-green?logo=node.js)
+![npm](https://img.shields.io/npm/v/dsh-auto-update.svg)
+
 A DeepSeek Harness (cordis) plugin that **makes the harness update itself**.
 
 It periodically checks npm for a newer version of `@deepseek-ai/dsh` than the
@@ -44,6 +49,11 @@ Or, install directly from GitHub using the bundled manifest:
 ```sh
 dsh plugin add github:a1113622001/dsh-auto-update
 ```
+
+> When installing manually, you must register the [`cordis.patch.yml`](cordis.patch.yml)
+> bundle at the repo root with the harness so the plugin starts with it.
+> `dsh plugin add` already carries that bundle, so no manual patching is needed —
+> the YAML block below is exactly the content of `cordis.patch.yml`.
 
 Then append this to `%USERPROFILE%\.dsh\profiles\web\cordis.patch.yml`:
 
