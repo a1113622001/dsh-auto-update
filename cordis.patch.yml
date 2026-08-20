@@ -1,0 +1,13 @@
+# dsh-auto-update bundle patch: makes the harness update itself.
+# Registered as a bundle so `dsh plugin add github:a1113622001/dsh-auto-update`
+# installs it as an installable plugin that activates automatically.
+- insert:
+    - id: auto-update
+      name: dsh-auto-update
+      config:
+        distTag: latest
+        checkOnStart: true
+        checkIntervalMinutes: 240
+        autoStage: true
+        applyOnExit: true
+        relaunch: false
