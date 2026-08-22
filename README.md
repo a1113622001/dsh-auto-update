@@ -3,7 +3,7 @@
 # 🔄 dsh-auto-update
 ### 🚀 DeepSeek Harness 自更新守护插件 · 跨平台/容器环境自适应
 
-[![Marketplace](https://img.shields.io/badge/Harness%20Marketplace-Available-purple?style=flat-square&logo=deepseek)](https://github.com/a1113622001/dsh-auto-update)
+[![Marketplace](https://img.shields.io/badge/Harness%20Marketplace-Available-purple.svg?style=flat-square&logo=deepseek)](https://github.com/a1113622001/dsh-auto-update)
 [![Release](https://img.shields.io/npm/v/dsh-auto-update?style=flat-square&color=blue&logo=npm)](https://www.npmjs.com/package/dsh-auto-update)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Docker-blue?style=flat-square)](https://github.com/a1113622001/dsh-auto-update)
@@ -50,26 +50,28 @@ dsh plugin add github:a1113622001/dsh-auto-update
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as Harness 主进程
     participant C as 客户端 UI 面板
-    participant F as 文件暂存区 ($DSH_HOME/updates)
+    participant NPM as npm 官方源 / 镜像
+    participant F as 磁盘暂存区 (DSH_HOME/updates)
     participant D as 脱离执行器 (apply-update.js)
 
     Note over H,C: 阶段 1: 探测与暂存 (Stage)
-    H->>npm: 检查 dist-tag 远端版本
+    H->>NPM: 检查 dist-tag 远端最新版本
     H->>F: 下载精确 tarball 并写入 pending-update.json
     H-->>C: 前端显示可更新状态 (胶囊徽标)
 
     Note over H,D: 阶段 2: 退出与句柄释放
     C->>H: 用户点击 "更新并重启" (或正常退出)
     H->>D: 派生独立脱离子进程 (detached child)
-    H->>H: process.exit(0) 释放原生模块句柄
+    H->>H: process.exit(0) 释放原生模块文件句柄
 
     Note over D: 阶段 3: 执行替换与自动拉起 (Apply)
     D->>D: 等待父进程 PID 彻底终止
-    D->>npm: npm install -g <tarball>
+    D->>NPM: 执行 npm install -g tarball
     D->>D: 写入 update-history.jsonl
-    D->>H: 按原参数重启 dsh web
+    D->>H: 按原启动参数重启 dsh web
 ```
 
 ---
