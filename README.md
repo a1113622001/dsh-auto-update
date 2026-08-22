@@ -3,6 +3,7 @@
 # 🔄 dsh-auto-update
 ### 🚀 DeepSeek Harness 自更新守护插件 · 跨平台/容器环境自适应
 
+[![Marketplace](https://img.shields.io/badge/Harness%20Marketplace-Available-purple?style=flat-square&logo=deepseek)](https://github.com/a1113622001/dsh-auto-update)
 [![Release](https://img.shields.io/npm/v/dsh-auto-update?style=flat-square&color=blue&logo=npm)](https://www.npmjs.com/package/dsh-auto-update)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Docker-blue?style=flat-square)](https://github.com/a1113622001/dsh-auto-update)
@@ -16,11 +17,32 @@
 
 ## 📖 项目简介
 
-**dsh-auto-update** 是为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) 打造的自更新守护插件。
+**dsh-auto-update** 是已上架 **DeepSeek Harness 官方插件市场** 的自更新守护插件。
 
 在 Windows 及 POSIX 平台上，运行中的 Node 原生插件（sharp/koffi/node-pty）会被操作系统加锁，直接热覆盖必报 `EBUSY`；而在容器中，主进程退出又会直接导致容器销毁。
 
 本项目通过 **Stage（暂存） + Post-Exit Detached Apply（退出后脱离子进程替换） + 容器智能感知保护** 三阶段设计，完美解决了 Harness 在各类环境下的自动升级难题。
+
+---
+
+## 🛒 插件市场与安装方式
+
+### 方式 1：通过 Harness Web 插件市场一键安装（推荐）
+1. 打开 DeepSeek Harness Web 界面（默认 `http://127.0.0.1:3080`）；
+2. 进入 **`设置 (Settings)`** -> **`插件市场 (Plugin Inventory / Market)`**；
+3. 搜索 **`dsh-auto-update`**，点击 **`安装 (Install)`** 即可完成热加载。
+
+### 方式 2：通过 Harness CLI 命令行安装
+```bash
+# 官方插件名一键添加
+dsh plugin add dsh-auto-update
+
+# 或指定 profile 安装
+dsh plugin --profile web add dsh-auto-update
+
+# 或直接从 GitHub 安装
+dsh plugin add github:a1113622001/dsh-auto-update
+```
 
 ---
 
@@ -62,15 +84,9 @@ sequenceDiagram
 
 ---
 
-## 🚀 安装与配置
+## ⚙️ 配置文件说明 (`cordis.patch.yml`)
 
-### 1. 从 GitHub / 插件市场一键安装
-```bash
-dsh plugin add github:a1113622001/dsh-auto-update
-```
-
-### 2. 配置文件说明 (`cordis.patch.yml`)
-在 `%USERPROFILE%\.dsh\profiles\web\cordis.patch.yml` 中配置：
+插件安装后会自动注入配置。如需自定义参数，可在 `%USERPROFILE%\.dsh\profiles\web\cordis.patch.yml` 中调整：
 ```yaml
 # dsh-auto-update 配置项
 - insert:
