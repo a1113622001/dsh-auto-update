@@ -49,8 +49,12 @@ corepack pnpm --dir "%USERPROFILE%\.dsh\profiles\web" add "C:\path\to\plugins\ds
 Or, install directly from GitHub using the bundled manifest:
 
 ```sh
-dsh plugin add github:a1113622001/dsh-auto-update
+dsh plugin --profile web add github:a1113622001/dsh-auto-update
 ```
+
+> This plugin is distributed through its GitHub repository only and is **not
+> published to the npm registry**, so `dsh plugin add dsh-auto-update` (without
+> the `github:` prefix) fails with a missing-package error.
 
 > When installing manually, you must register the [`cordis.patch.yml`](cordis.patch.yml)
 > bundle at the repo root with the harness so the plugin starts with it.

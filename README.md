@@ -3,8 +3,7 @@
 # 🔄 dsh-auto-update
 ### 🚀 DeepSeek Harness 自更新守护插件 · 跨平台/容器环境自适应
 
-[![Marketplace](https://img.shields.io/badge/Harness%20Marketplace-Available-purple.svg?style=flat-square&logo=deepseek)](https://github.com/a1113622001/dsh-auto-update)
-[![Release](https://img.shields.io/npm/v/dsh-auto-update?style=flat-square&color=blue&logo=npm)](https://www.npmjs.com/package/dsh-auto-update)
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/a1113622001/dsh-auto-update)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Docker-blue?style=flat-square)](https://github.com/a1113622001/dsh-auto-update)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
@@ -17,7 +16,7 @@
 
 ## 📖 项目简介
 
-**dsh-auto-update** 是已上架 **DeepSeek Harness 官方插件市场** 的自更新守护插件。
+**dsh-auto-update** 是已收录于 **[dsh-plugin.org](https://dsh-plugin.org/plugins/a1113622001/dsh-auto-update)**（DeepSeek Harness 社区插件市场）的自更新守护插件。
 
 在 Windows 及 POSIX 平台上，运行中的 Node 原生插件（sharp/koffi/node-pty）会被操作系统加锁，直接热覆盖必报 `EBUSY`；而在容器中，主进程退出又会直接导致容器销毁。
 
@@ -27,22 +26,27 @@
 
 ## 🛒 插件市场与安装方式
 
-### 方式 1：通过 Harness Web 插件市场一键安装（推荐）
-1. 打开 DeepSeek Harness Web 界面（默认 `http://127.0.0.1:3080`）；
-2. 进入 **`设置 (Settings)`** -> **`插件市场 (Plugin Inventory / Market)`**；
-3. 搜索 **`dsh-auto-update`**，点击 **`安装 (Install)`** 即可完成热加载。
+### 方式 1：通过插件市场安装（推荐）
+
+Harness 自身不内置市场界面；市场 UI 由社区插件 [`dsh-plugin`](https://dsh-plugin.org/plugins/dshplugin/dsh-plugin-hub) 提供，需先安装它：
+
+```bash
+dsh plugin --profile web add dsh-plugin
+```
+
+1. 重启 `dsh web`（默认 `http://127.0.0.1:3080`）；
+2. 打开 **`设置 (Settings)`** -> **`插件市场`**；
+3. 搜索 **`dsh-auto-update`**，点击 **`安装`** 即可完成热加载。
 
 ### 方式 2：通过 Harness CLI 命令行安装
+
 ```bash
-# 官方插件名一键添加
-dsh plugin add dsh-auto-update
-
-# 或指定 profile 安装
-dsh plugin --profile web add dsh-auto-update
-
-# 或直接从 GitHub 安装
-dsh plugin add github:a1113622001/dsh-auto-update
+# 从 GitHub 仓库安装（推荐）
+dsh plugin --profile web add github:a1113622001/dsh-auto-update
 ```
+
+> 本插件目前仅通过 GitHub 仓库分发，**尚未发布到 npm registry**，
+> 因此 `dsh plugin add dsh-auto-update`（不带 `github:` 前缀）会因包不存在而失败。
 
 ---
 

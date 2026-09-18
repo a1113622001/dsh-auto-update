@@ -51,6 +51,21 @@ All notable changes to this project are documented in this file.
 - **Idempotent apply.** If the target version is already installed, the helper
   records success and clears the pending manifest instead of re-running npm.
 
+### Docs
+
+- **Corrected the marketplace claims.** The README described the plugin as
+  listed on an "official DeepSeek Harness plugin marketplace" and documented a
+  *Settings → Plugin Market* install flow. No such surface exists in the
+  harness — dsh ships no marketplace code at all, and the market UI belongs to
+  the separate community plugin `dsh-plugin`. The README now names
+  [dsh-plugin.org](https://dsh-plugin.org) as the community market and explains
+  that its UI has to be installed first.
+- **Removed the dead npm install path.** The npm version badge pointed at a
+  package that does not exist on the registry, and
+  `dsh plugin add dsh-auto-update` failed for the same reason. The badge is now
+  the dsh-plugin.org "listed" badge, and the install instructions use the
+  `github:` specifier the market itself publishes.
+
 ## [0.1.0] - 2026-08-20
 
 - Initial release. The harness can now update itself: checks npm for a newer
