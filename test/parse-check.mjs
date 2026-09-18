@@ -30,10 +30,10 @@ test("parseVersion parses a prerelease like the pack output", () => {
 });
 
 test("npmPrefixForInstall unwraps a Windows-style install root", () => {
-  const root = "C:/Users/baiyec/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh";
+  const root = "C:/Users/testuser/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh";
   // npmPrefixForInstall is dirname(dirname(dirname(resolve(root)))); on
-  // non-Windows resolve() prefixes the cwd, so we assert the trailing segments.
-  const prefix = npmPrefixForInstall(root);
+  // non-Windows resolve() prefixes the cwd, so we assert the normalized trailing segments.
+  const prefix = npmPrefixForInstall(root).replace(/\\/g, "/");
   const expectedTail = ["AppData/Roaming/npm", "Roaming/npm"].some((seg) =>
     prefix.endsWith(seg),
   );

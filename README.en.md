@@ -40,7 +40,10 @@ offers "Check for updates", "Update and restart", and "Cancel staged update".
 Install the plugin in your profile directory (same as `dsh-session-stats-panel`):
 
 ```sh
-corepack pnpm --dir "%USERPROFILE%\.dsh\profiles\web" add "C:\Users\baiyec\Desktop\Harness\plugins\dsh-auto-update"
+# Local path install example (Windows / Linux / macOS)
+corepack pnpm --dir "%USERPROFILE%\.dsh\profiles\web" add "C:\path\to\plugins\dsh-auto-update"
+# Or Linux / macOS:
+# corepack pnpm --dir "$HOME/.dsh/profiles/web" add "/path/to/plugins/dsh-auto-update"
 ```
 
 Or, install directly from GitHub using the bundled manifest:
@@ -93,9 +96,12 @@ the bottom-right corner (collapsed by default; click to expand the panel).
 - **Safe defaults**: by default it only "stages + applies on exit" — it never
   kills the process mid-session. For a fully automatic loop set `relaunch` to
   `true`, or click "Update and restart" in the panel.
-- **Panel buttons**: `/autoUpdate` is a loopback-only RPC channel; the browser
-  calls `status` / `check` / `stage` / `cancel` / `applyRestart` via
-  `POST /autoUpdate/<endpoint>`.
+- **Panel buttons**: `/auto-update` is a loopback-only HTTP channel mounted on
+  the harness web server; the browser calls `status` / `check` / `stage` /
+  `cancel` / `applyRestart` via `POST /auto-update/<endpoint>`. It is a plain
+  `webServer` prefix route, not a `connection.rpc` channel — on dsh ≥ 0.1.5 the
+  latter throws `cannot get property "webServer" without inject` from inside the
+  connection service and the route silently never mounts.
 - **Manual trigger**: `applyRestart` forces a check first, stages if needed, then
   writes `relaunch: true` to the manifest; ~0.8s after responding it exits the
   process, and the exit hook starts the apply process and relaunches.
@@ -113,11 +119,11 @@ node --check lib/index.js
 node --check lib/updater.js
 node --check bin/apply-update.js
 
-# 2) Host RPC mounted (harness running)
-curl -s -X POST http://127.0.0.1:3080/autoUpdate/status -H "content-type: application/json" -d '{"type":"client-request","rpcId":"t1","method":"status","payload":{}}'
+# 2) Panel channel mounted (harness running; open the UI once to get the cookie)
+curl -s -X POST http://127.0.0.1:3080/auto-update/status -H "content-type: application/json" -d '{"type":"client-request","rpcId":"t1","method":"status","payload":{}}'
 
 # 3) Force a check
-curl -s -X POST http://127.0.0.1:3080/autoUpdate/check -H "content-type: application/json" -d '{"type":"client-request","rpcId":"t2","method":"check","payload":{}}'
+curl -s -X POST http://127.0.0.1:3080/auto-update/check -H "content-type: application/json" -d '{"type":"client-request","rpcId":"t2","method":"check","payload":{}}'
 ```
 
 ## Known limitations

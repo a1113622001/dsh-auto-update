@@ -12,6 +12,8 @@ import {
   PACKAGE_NAME,
   isWindows,
   npmCommand,
+  isContainer,
+  resolveRelaunchCommand,
 } from "../lib/updater.js";
 
 test("parseVersion parses plain and prerelease versions", () => {
@@ -77,4 +79,25 @@ test("platform helpers are booleans/strings", () => {
   assert.equal(typeof isWindows(), "boolean");
   assert.ok(typeof npmCommand() === "string" && npmCommand().length > 0);
   assert.equal(PACKAGE_NAME, "@deepseek-ai/dsh");
+});
+
+test("isContainer detects container environment or honors override", () => {
+  const orig = process.env.DSH_FORCE_CONTAINER;
+  try {
+    process.env.DSH_FORCE_CONTAINER = "1";
+    assert.equal(isContainer(), true);
+    process.env.DSH_FORCE_CONTAINER = "0";
+    assert.equal(isContainer(), false);
+  } finally {
+    if (orig !== undefined) process.env.DSH_FORCE_CONTAINER = orig;
+    else delete process.env.DSH_FORCE_CONTAINER;
+  }
+});
+
+test("resolveRelaunchCommand handles default and manifest structures", () => {
+  assert.deepEqual(resolveRelaunchCommand(null), { command: "dsh", args: ["web"] });
+  assert.deepEqual(resolveRelaunchCommand({ relaunchArgs: ["profile", "start"] }), {
+    command: "dsh",
+    args: ["profile", "start"],
+  });
 });

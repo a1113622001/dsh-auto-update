@@ -1,6 +1,6 @@
 {
   "name": "dsh-auto-update",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness (cordis) plugin: self-update for the harness launcher — checks npm for a newer @deepseek-ai/dsh, stages it, and applies it on harness exit (or update-and-restart from the web panel).",
   "type": "module",
   "main": "lib/index.js",
@@ -56,7 +56,6 @@
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/schemastery": "^3.18.1"
+    "@deepseek-ai/cordis": "^4.0.1"
   }
 }

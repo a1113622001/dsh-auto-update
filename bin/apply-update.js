@@ -229,14 +229,30 @@ function archiveManifest(updatesDir) {
 /** Resolve the relaunch command: the npm `dsh` shim next to the install, else PATH. */
 function resolveRelaunch(manifest) {
 	const args =
-		Array.isArray(manifest.relaunchArgs) && manifest.relaunchArgs.length > 0
+		Array.isArray(manifest?.relaunchArgs) && manifest.relaunchArgs.length > 0
 			? manifest.relaunchArgs
 			: ["web"];
-	if (typeof manifest.installRoot === "string" && manifest.installRoot.length > 0) {
-		// installRoot = <prefix>/node_modules/@deepseek-ai/dsh → prefix is 3 dirnames up
-		const prefix = dirname(dirname(dirname(manifest.installRoot)));
-		const shim = join(prefix, isWindows() ? "dsh.cmd" : "dsh");
-		if (existsSync(shim)) return { command: shim, args };
+	if (typeof manifest?.installRoot === "string" && manifest.installRoot.length > 0) {
+		if (isWindows()) {
+			// Windows: <prefix>/node_modules/@deepseek-ai/dsh → prefix is 3 dirnames up
+			const prefix = dirname(dirname(dirname(manifest.installRoot)));
+			const shim = join(prefix, "dsh.cmd");
+			if (existsSync(shim)) return { command: shim, args };
+		} else {
+			// POSIX: <prefix>/lib/node_modules/@deepseek-ai/dsh → <prefix>/bin/dsh
+			// or <prefix>/node_modules/@deepseek-ai/dsh → <prefix>/bin/dsh or <prefix>/dsh
+			const p1 = dirname(dirname(manifest.installRoot));
+			const p2 = dirname(p1);
+			const candidates = [
+				join(p2, "bin", "dsh"),
+				join(p1, "bin", "dsh"),
+				join(p1, "dsh"),
+				join(p2, "dsh"),
+			];
+			for (const cand of candidates) {
+				if (existsSync(cand)) return { command: cand, args };
+			}
+		}
 	}
 	return { command: "dsh", args };
 }
