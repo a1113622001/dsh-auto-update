@@ -1,3 +1,9 @@
+> [!WARNING]
+> **No longer maintained as of December 14, 2026**
+>
+> There will be no further updates or compatibility fixes for new DeepSeek Harness releases. The source and installation instructions remain available for reference. We do not recommend new installations.
+> Existing installations may still download updates automatically and apply them on exit.
+
 # dsh-auto-update
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -35,7 +41,7 @@ offers "Check for updates", "Update and restart", and "Cancel staged update".
    the installed version → records the result → optionally relaunches `dsh <original
    args>`.
 
-## Installation
+## Installation (historical reference)
 
 Install the plugin in your profile directory (same as `dsh-session-stats-panel`):
 

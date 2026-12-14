@@ -1,9 +1,14 @@
+> [!WARNING]
+> **已停止维护 · 2026-12-14**
+>
+> 本插件不再发布更新或适配新版 DeepSeek Harness。源码和安装说明仅供查阅，不建议新安装。
+> 已安装的插件仍可能自动下载并在退出时应用更新。
+
 <div align="center">
 
 # 🔄 dsh-auto-update
 ### 🚀 DeepSeek Harness 自更新守护插件 · 跨平台/容器环境自适应
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/a1113622001/dsh-auto-update)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Docker-blue?style=flat-square)](https://github.com/a1113622001/dsh-auto-update)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
@@ -24,9 +29,9 @@
 
 ---
 
-## 🛒 插件市场与安装方式
+## 🛒 安装方式（历史参考）
 
-### 方式 1：通过插件市场安装（推荐）
+### 方式 1：通过插件市场安装
 
 Harness 自身不内置市场界面；市场 UI 由社区插件 [`dsh-plugin`](https://dsh-plugin.org/plugins/dshplugin/dsh-plugin-hub) 提供，需先安装它：
 
@@ -41,7 +46,7 @@ dsh plugin --profile web add dsh-plugin
 ### 方式 2：通过 Harness CLI 命令行安装
 
 ```bash
-# 从 GitHub 仓库安装（推荐）
+# 从 GitHub 仓库安装
 dsh plugin --profile web add github:a1113622001/dsh-auto-update
 ```
 
